@@ -43,16 +43,11 @@ class ProduitController
         $categorieModel = new CategorieModel($db);
         $categorie = $categorieModel->find((int) $produit['categorie_id']);
         $categories = $categorieModel->liste_categories();
-        $recommandations = [];
-        foreach ($model->findAll() as $candidate) {
-            if ((int) $candidate['id'] !== (int) $produit['id']) {
-                $recommandations[] = $candidate;
-            }
-            if (count($recommandations) === 3) {
-                break;
-            }
-        }
-
+        $recommandations = $model->similar(
+            (int) $produit['id'],
+            (int) $produit['categorie_id'],
+            3
+        );
         Flight::render('ficheProduit', [
             'produit' => $produit,
             'categorie' => $categorie,
