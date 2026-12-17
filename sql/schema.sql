@@ -1,0 +1,8 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE categorie (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ nom TEXT NOT NULL UNIQUE,
+ description TEXT NOT NULL,
+ image TEXT NOT NULL
+);
