@@ -1,15 +1,9 @@
 <?php
-use App\Controllers\AuthController;
-use App\Controllers\EtudiantController;
-use App\Middlewares\AuthMiddleware;
 
-// Publiques
-Flight::route('GET /login',   [AuthController::class, 'showLogin']);
-Flight::route('POST /login',  [AuthController::class, 'login']);
-Flight::route('GET /logout',  [AuthController::class, 'logout']);
+$controller = 'App\Controllers\ProduitController';
 
-// Protégées (connexion requise)
-Flight::group('', function () {
-    Flight::route('GET /',                      [EtudiantController::class, 'index']);
-    Flight::route('GET /etudiant/@id:[0-9]+',   [EtudiantController::class, 'show']);
-}, [new AuthMiddleware()]);
+Flight::route('GET /', [$controller, 'accueil']);
+Flight::route('GET /produits', function (): void {
+    Flight::render('produit');
+});
+Flight::route('GET /produit/@id:[0-9]+', [$controller, 'show']);
