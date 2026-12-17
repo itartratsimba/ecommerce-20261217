@@ -76,3 +76,5 @@ $content = ob_get_clean();
 $title = isset($categorie)
     ? 'HexaShop - ' . $categorie['nom']
     : 'HexaShop - Produits';
+    
+require __DIR__ . '/layout.php';

@@ -14,4 +14,12 @@
         <a href="/produits" class="navigation-link">Produits</a>
         <a href="/#contact" class="navigation-link">Contact</a>
     </nav>
+    <a href="#"
+   style="border:1.5px solid #1F1B16;
+          border-radius:999px;
+          padding:11px 22px;
+          font-size:14px;
+          font-weight:700">
+    Panier (0)
+</a>
 </header>
