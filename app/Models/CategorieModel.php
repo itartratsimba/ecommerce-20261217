@@ -2,11 +2,8 @@
 namespace App\Models;
 
 use PDO;
-<<<<<<< HEAD
-=======
 
 /** Accès aux données de la table categorie. */
->>>>>>> f378dfd9991e67730a2b739b828619c195433501
 class CategorieModel
 {
     public function __construct(private PDO $db) {}
@@ -33,9 +30,4 @@ class CategorieModel
 
         return $st->fetch() ?: null;
     }
-<<<<<<< HEAD
-
 }
-=======
-}
->>>>>>> f378dfd9991e67730a2b739b828619c195433501
