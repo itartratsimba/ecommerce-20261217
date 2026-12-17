@@ -7,9 +7,11 @@
         </div>
         <div class="footer-column">
             <b class="footer-heading">Boutique</b>
-            <a href="/#femmes" class="footer-link">Femmes</a>
-            <a href="/#hommes" class="footer-link">Hommes</a>
-            <a href="/#enfants" class="footer-link">Enfants</a>
+            <?php foreach ($categories as $categorie): ?>
+                <a href="/#categorie-<?= (int) $categorie['id'] ?>" class="footer-link">
+                    <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
+                </a>
+            <?php endforeach; ?>
         </div>
         <div class="footer-column">
             <b class="footer-heading">Liens utiles</b>

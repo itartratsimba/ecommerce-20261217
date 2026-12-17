@@ -23,64 +23,19 @@ ob_start();
 
         <section class="products-section">
             <div class="product-grid">
-
-                <a href="/produit/1" class="product-card"><img
-                        src="/assets/images/men-01.jpg" alt="Classic Spring"
-                        class="product-image"><span
-                        class="product-card-summary"><span
-                            class="product-card-name">Classic Spring</span><span
-                            class="product-price">$120.00</span></span></a>
-                <a href="/produit/1" class="product-card-offset"><img
-                        src="/assets/images/men-02.jpg" alt="Air Force 1 X"
-                        class="product-image"><span
-                        class="product-card-summary"><span
-                            class="product-card-name">Air Force 1 X</span><span
-                            class="product-price">$90.00</span></span></a>
-                <a href="/produit/1" class="product-card"><img
-                        src="/assets/images/men-03.jpg" alt="Love Nana '20"
-                        class="product-image"><span
-                        class="product-card-summary"><span
-                            class="product-card-name">Love Nana ‘20</span><span
-                            class="product-price">$150.00</span></span></a>
-
-                <a href="/produit/1" class="product-card"><img
-                        src="/assets/images/women-01.jpg" alt="New Green Jacket"
-                        class="product-image"><span
-                        class="product-card-summary"><span
-                            class="product-card-name">New Green Jacket</span><span
-                            class="product-price">$75.00</span></span></a>
-                <a href="/produit/1" class="product-card-offset"><img
-                        src="/assets/images/women-02.jpg" alt="Classic Dress"
-                        class="product-image"><span
-                        class="product-card-summary"><span
-                            class="product-card-name">Classic Dress</span><span
-                            class="product-price">$45.00</span></span></a>
-                <a href="/produit/1" class="product-card"><img
-                        src="/assets/images/women-03.jpg" alt="Spring Collection"
-                        class="product-image"><span
-                        class="product-card-summary"><span
-                            class="product-card-name">Spring Collection</span><span
-                            class="product-price">$130.00</span></span></a>
-
-                <a href="/produit/1" class="product-card"><img
-                        src="/assets/images/kid-01.jpg" alt="School Collection"
-                        class="product-image"><span
-                        class="product-card-summary"><span
-                            class="product-card-name">School Collection</span><span
-                            class="product-price">$80.00</span></span></a>
-                <a href="/produit/1" class="product-card-offset"><img
-                        src="/assets/images/kid-02.jpg" alt="Summer Cap"
-                        class="product-image"><span
-                        class="product-card-summary"><span
-                            class="product-card-name">Summer Cap</span><span
-                            class="product-price">$12.00</span></span></a>
-                <a href="/produit/1" class="product-card"><img
-                        src="/assets/images/kid-03.jpg" alt="Classic Kid"
-                        class="product-image"><span
-                        class="product-card-summary"><span
-                            class="product-card-name">Classic Kid</span><span
-                            class="product-price">$30.00</span></span></a>
-
+                <?php foreach ($produits as $index => $produit): ?>
+                    <a href="/produit/<?= (int) $produit['id'] ?>"
+                        class="<?= $index % 2 === 1 ? 'product-card-offset' : 'product-card' ?>">
+                        <img
+                            src="/<?= htmlspecialchars($produit['photo'], ENT_QUOTES, 'UTF-8') ?>"
+                            alt="<?= htmlspecialchars($produit['nom'], ENT_QUOTES, 'UTF-8') ?>"
+                            class="product-image">
+                        <span class="product-card-summary">
+                            <span class="product-card-name"><?= htmlspecialchars($produit['nom'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <span class="product-price">$<?= number_format((float) $produit['prix'], 2) ?></span>
+                        </span>
+                    </a>
+                <?php endforeach; ?>
             </div>
             <nav aria-label="Pagination"
                 class="pagination">

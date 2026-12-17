@@ -2,13 +2,11 @@
 namespace App\Models;
 
 use PDO;
-
-/** Accès à la table etudiant : tout le SQL est ici. */
 class CategorieModel
 {
     public function __construct(private PDO $db) {}
 
-    public function findAll(): array
+    public function liste_categories(): array
     {
         return $this->db->query('SELECT * FROM categorie')->fetchAll();
     }
@@ -19,5 +17,5 @@ class CategorieModel
         $st->execute([$id]);
         return $st->fetch() ?: null;
     }
-    
+
 }

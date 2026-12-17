@@ -6,9 +6,11 @@
     <a href="/" class="site-logo">Hexashop</a>
     <nav class="primary-navigation">
         <a href="/" class="navigation-link">Accueil</a>
-        <a href="/#femmes" class="navigation-link">Femmes</a>
-        <a href="/#hommes" class="navigation-link">Hommes</a>
-        <a href="/#enfants" class="navigation-link">Enfants</a>
+        <?php foreach ($categories as $categorie): ?>
+            <a href="/#categorie-<?= (int) $categorie['id'] ?>" class="navigation-link">
+                <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
+            </a>
+        <?php endforeach; ?>
         <a href="/produits" class="navigation-link">Produits</a>
         <a href="/#contact" class="navigation-link">Contact</a>
     </nav>

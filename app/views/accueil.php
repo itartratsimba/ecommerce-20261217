@@ -36,7 +36,9 @@ ob_start();
         <div class="category-ribbon">
             <div
                 class="category-ribbon-inner">
-                <span>Femmes</span><span>Hommes</span><span>Enfants</span><span>Accessoires</span>
+                <?php foreach ($categories as $categorie): ?>
+                    <span><?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?></span>
+                <?php endforeach; ?>
             </div>
         </div>
 
@@ -51,133 +53,49 @@ ob_start();
             </div>
             <div
                 class="category-grid">
-                <a href="#femmes" class="stack-compact"><img
-                        src="/assets/images/women-01.jpg" alt="Femmes"
-                        class="category-image"><span
-                        class="category-meta"><span
-                            class="category-name">Femmes</span><span
-                            class="category-index">01</span></span></a>
-                <a href="#hommes" class="category-card-offset"><img
-                        src="/assets/images/men-02.jpg" alt="Hommes"
-                        class="category-image"><span
-                        class="category-meta"><span
-                            class="category-name">Hommes</span><span
-                            class="category-index">02</span></span></a>
-                <a href="#enfants" class="stack-compact"><img
-                        src="/assets/images/kid-01.jpg" alt="Enfants"
-                        class="category-image"><span
-                        class="category-meta"><span
-                            class="category-name">Enfants</span><span
-                            class="category-index">03</span></span></a>
-                <a href="#" class="category-card-offset"><img
-                        src="/assets/images/baner-right-image-04.jpg" alt="Accessoires"
-                        class="category-image"><span
-                        class="category-meta"><span
-                            class="category-name">Accessoires</span><span
-                            class="category-index">04</span></span></a>
+                <?php foreach ($categories as $index => $categorie): ?>
+                    <a href="#categorie-<?= (int) $categorie['id'] ?>" class="<?= $index % 2 === 0 ? 'stack-compact' : 'category-card-offset' ?>">
+                        <img
+                            src="/assets/images/<?= htmlspecialchars($categorie['image'], ENT_QUOTES, 'UTF-8') ?>"
+                            alt="<?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>"
+                            class="category-image">
+                        <span class="category-meta">
+                            <span class="category-name"><?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <span class="category-index"><?= sprintf('%02d', $index + 1) ?></span>
+                        </span>
+                    </a>
+                <?php endforeach; ?>
             </div>
         </section>
 
         <section id="nouveautes" class="featured-section">
-            <h2
-                class="featured-title">
-                Les nouveautés</h2>
+    <h2 class="featured-title">Les nouveautés</h2>
 
-            <div id="femmes"
-                class="collection-grid">
-                <div class="stack-compact">
-                    <h3
-                        class="collection-heading">
-                        Femmes</h3>
-                    <p class="collection-description">Des détails soignés, du jour au soir.</p><a
-                        href="#"
-                        class="text-link-strong">Tout
-                        voir</a>
-                </div>
-                <a href="/produit/1" class="product-card-compact"><img src="/assets/images/women-01.jpg"
-                        alt="New Green Jacket"
-                        class="product-image"><span
-                        class="product-summary"><span
-                            class="product-name">New Green Jacket</span><span
-                            class="product-price">$75.00</span></span></a>
-                <a href="/produit/1" class="product-card-compact"><img src="/assets/images/women-02.jpg"
-                        alt="Classic Dress"
-                        class="product-image"><span
-                        class="product-summary"><span
-                            class="product-name">Classic Dress</span><span
-                            class="product-price">$45.00</span></span></a>
-                <a href="/produit/1" class="product-card-compact"><img src="/assets/images/women-03.jpg"
-                        alt="Spring Collection"
-                        class="product-image"><span
-                        class="product-summary"><span
-                            class="product-name">Spring Collection</span><span
-                            class="product-price">$130.00</span></span></a>
+    <?php foreach ($categories as $index => $categorie): ?>
+        <div id="categorie-<?= (int) $categorie['id'] ?>" class="<?= $index % 2 === 0 ? 'collection-grid' : 'collection-grid-bordered' ?>">
+            <div class="stack-compact">
+                <h3 class="collection-heading"><?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?></h3>
+                <p class="collection-description"><?= htmlspecialchars($categorie['description'], ENT_QUOTES, 'UTF-8') ?></p>
+                <a href="/produits" class="text-link-strong">Tout voir</a>
             </div>
 
-            <div id="hommes"
-                class="collection-grid">
-                <div class="stack-compact">
-                    <h3
-                        class="collection-heading">
-                        Hommes</h3>
-                    <p class="collection-description">Des basiques solides et quelques audaces.</p><a
-                        href="#"
-                        class="text-link-strong">Tout
-                        voir</a>
-                </div>
-                <a href="/produit/1" class="product-card-compact"><img src="/assets/images/men-01.jpg"
-                        alt="Classic Spring"
-                        class="product-image"><span
-                        class="product-summary"><span
-                            class="product-name">Classic Spring</span><span
-                            class="product-price">$120.00</span></span></a>
-                <a href="/produit/1" class="product-card-compact"><img src="/assets/images/men-02.jpg"
-                        alt="Air Force 1 X"
-                        class="product-image"><span
-                        class="product-summary"><span
-                            class="product-name">Air Force 1 X</span><span
-                            class="product-price">$90.00</span></span></a>
-                <a href="/produit/1" class="product-card-compact"><img src="/assets/images/men-03.jpg"
-                        alt="Love Nana '20"
-                        class="product-image"><span
-                        class="product-summary"><span
-                            class="product-name">Love Nana ‘20</span><span
-                            class="product-price">$150.00</span></span></a>
-            </div>
-
-            <div id="enfants"
-                class="collection-grid-bordered">
-                <div class="stack-compact">
-                    <h3
-                        class="collection-heading">
-                        Enfants</h3>
-                    <p class="collection-description">Confortable, résistant, prêt pour la récré.</p><a
-                        href="#"
-                        class="text-link-strong">Tout
-                        voir</a>
-                </div>
-                <a href="/produit/1" class="product-card-compact"><img src="/assets/images/kid-01.jpg"
-                        alt="School Collection"
-                        class="product-image"><span
-                        class="product-summary"><span
-                            class="product-name">School Collection</span><span
-                            class="product-price">$80.00</span></span></a>
-                <a href="/produit/1" class="product-card-compact"><img src="/assets/images/kid-02.jpg"
-                        alt="Summer Cap"
-                        class="product-image"><span
-                        class="product-summary"><span
-                            class="product-name">Summer Cap</span><span
-                            class="product-price">$12.00</span></span></a>
-                <a href="/produit/1" class="product-card-compact"><img src="/assets/images/kid-03.jpg"
-                        alt="Classic Kid"
-                        class="product-image"><span
-                        class="product-summary"><span
-                            class="product-name">Classic Kid</span><span
-                            class="product-price">$30.00</span></span></a>
-            </div>
-        </section>
-
-        <section class="editorial-section">
+            <?php foreach ($produits as $produit): ?>
+                <?php if ((int) $produit['categorie_id'] !== (int) $categorie['id']) { continue; } ?>
+                <a href="/produit/<?= (int) $produit['id'] ?>" class="product-card-compact">
+                    <img
+                        src="/<?= htmlspecialchars($produit['photo'], ENT_QUOTES, 'UTF-8') ?>"
+                        alt="<?= htmlspecialchars($produit['nom'], ENT_QUOTES, 'UTF-8') ?>"
+                        class="product-image">
+                    <span class="product-summary">
+                        <span class="product-name"><?= htmlspecialchars($produit['nom'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <span class="product-price">$<?= number_format((float) $produit['prix'], 2) ?></span>
+                    </span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    <?php endforeach; ?>
+</section>
+<section class="editorial-section">
             <div
                 class="editorial-card">
                 <div class="editorial-content">
